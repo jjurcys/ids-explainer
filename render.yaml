@@ -1,0 +1,7 @@
+services:
+  - type: web
+    runtime: static
+    name: facetline
+    buildCommand: test -s index.html && test -s styles.css && test -s checkout.js && test -s favicon.svg
+    staticPublishPath: .
+    autoDeployTrigger: commit

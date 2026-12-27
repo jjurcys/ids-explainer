@@ -1,36 +1,100 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IDS Explainer | IFC diagnostics for Revit 2025</title>
-<style>
-body{margin:0 auto;max-width:960px;padding:5vw;background:#10262b;color:#f2f6ef;font:18px/1.55 system-ui}
-header,small,a{color:#8ee8c6}header{font:bold 15px monospace;letter-spacing:.1em}
-h1{font-size:clamp(40px,7vw,82px);line-height:1.04;letter-spacing:-.05em;max-width:16ch}
-p{max-width:65ch}article{background:#19383d;border-left:4px solid #8ee8c6;padding:1em 2em;margin:2em 0}
-strong{color:#ffbd90}a[download]{display:inline-block;background:#8ee8c6;color:#10262b;padding:.8em 1em;font-weight:bold;border-radius:5px}
-</style>
-<header>IDS EXPLAINER / FREE BETA 0.1.0</header>
-<h1>Why did this wall fail?</h1>
-<p>Check an IFC export against your IDS locally. See what the rule expected, what the export contained and which IFC property to investigate.</p>
-<article><small>EXAMPLE / IFCWALL</small>
-<h2>Fire rating mismatch</h2>
-Pset_WallCommon.FireRating<br>Expected: EI60 &nbsp; <strong>Exported: EI30</strong>
-<p>Check the source value and export mapping before editing. Re-export and compare the two reports.</p></article>
-<p>Includes a Python checker powered by IfcTester, HTML and JSON reports, and an experimental Revit 2025 command for Windows. Requires Python and a manually exported IFC.</p>
-<p><strong>Not tested inside Revit.</strong> Try on a disposable model. No automatic edits, verified Revit parameter mapping or certification. Reports can include local paths and model data.</p>
-<a download href="IDS-Explainer-0.1.0-beta.zip">Download free beta ↓</a>
-<p>Start with the Revit selection smoke test in the included README. Compare the selected wall ID with the original. <a href="https://github.com/jjurcys/ids-explainer/issues/new?title=Beta%20feedback&amp;body=Revit%20build%3A%0AIFC%20schema%3A%0AExpected%3A%0AObserved%3A">Report a result</a> without sharing project files or private details.</p>
-<article id="pricing">
-<small>PRICING / EARLY ACCESS</small>
-<h2>Free beta · No card required</h2>
-<p>The current download is free. We’re considering a Pro edition at €49 per user per year for teams that need verified parameter mappings and reviewed batch fixes. Neither feature is available yet.</p>
-<a href="https://github.com/jjurcys/ids-explainer/issues/new?title=Pro%20interest&amp;body=Which%20workflow%20would%20justify%20EUR%2049%20per%20year%3F%0A%0ARevit%20version%3A%20">Share interest in Pro on GitHub</a>
-<p><small>Public discussion only. No purchase, reservation or obligation. Don’t post contact details or client data.</small></p>
-<div id="support" hidden>
-<h2>Support development</h2>
-<p>Optional one-time contribution via Stripe. This does not buy Pro, unlock features or start a subscription. Review the amount before paying.</p>
-<a id="checkout" rel="noreferrer">Continue to Stripe</a>
-</div>
-</article>
-<script src="checkout.js"></script>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b2a">
+  <meta name="description" content="Facetline helps you understand IDS failures in an exported IFC model. Explore the free, experimental Revit 2025 beta.">
+  <title>Facetline — See what your IFC is telling you</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topline">Introducing Facetline <span>—</span> formerly IDS Explainer <a href="#beta">Read the beta notes <span aria-hidden="true">↗</span></a></div>
+  <header class="site-header wrap">
+    <a class="brand" href="#top" aria-label="Facetline home"><span class="brand-icon" aria-hidden="true">◈</span> facetline<span class="brand-dot">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#how">How it works</a><a href="#features">What’s included</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="button button-small button-outline" href="https://github.com/jjurcys/ids-explainer/releases/download/v0.1.0-beta/IDS-Explainer-0.1.0-beta.zip">Get the beta <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> A LITTLE MORE CLARITY FOR BIM</div>
+        <h1>Less guessing.<br><em>More understanding.</em></h1>
+        <p class="hero-intro">IDS tells you something failed. Facetline helps you see <strong>why</strong>—so you can find the right place to start.</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://github.com/jjurcys/ids-explainer/releases/download/v0.1.0-beta/IDS-Explainer-0.1.0-beta.zip">Download free beta <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#how">See how it works <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-caption">For IFC exports · Experimental Revit 2025 add-in · Windows</p>
+      </div>
+      <div class="hero-visual" aria-label="Illustrative example of an IDS failure">
+        <div class="visual-caption"><span>THE ANATOMY OF A FAILURE</span><span>EXAMPLE / 01</span></div>
+        <div class="model-view" aria-hidden="true">
+          <div class="model-grid"></div>
+          <svg viewBox="0 0 450 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M66 158 225 66 383 157 224 249z" fill="#204c45" stroke="#78a597"/>
+            <path d="M112 173V93l113-65v80z" fill="#e0e9ce" stroke="#b8d5be" stroke-width="2"/>
+            <path d="M225 28 337 93v80l-112-65z" fill="#9dc3aa" stroke="#b8d5be" stroke-width="2"/>
+            <path d="M112 93 225 28 337 93M112 173l113-65 112 65" stroke="#628c7b" stroke-width="2"/>
+            <path d="M160 65v80m33-99v80m64-80v80m33-61v80" stroke="#a3c4ad" stroke-width="1.5"/>
+            <circle cx="225" cy="108" r="7" fill="#e77e5e" stroke="#fff4e8" stroke-width="3"/>
+            <path d="M225 108 303 61h75" stroke="#e7a58d" stroke-dasharray="4 4"/>
+            <circle cx="379" cy="61" r="3" fill="#e7a58d"/>
+          </svg>
+          <span class="model-label">IFCWALL <span>/ WALL 04</span></span>
+          <span class="model-coordinates">IFC MODEL · SNAPSHOT</span>
+        </div>
+        <div class="result-card">
+          <div class="result-head"><span class="fail-dot"></span><strong>Requirement not met</strong><span>01 / 01</span></div>
+          <div class="result-rule">Pset_WallCommon <span>/</span> FireRating</div>
+          <div class="result-values"><div><small>EXPECTED</small><strong>EI60</strong></div><div><small>IN IFC</small><strong>EI30</strong></div></div>
+          <div class="result-foot"><span>↳</span> Check the exported value and mapping</div>
+        </div>
+        <div class="visual-note">ILLUSTRATIVE EXAMPLE — NOT A SCREENSHOT</div>
+      </div>
+    </section>
+    <div class="trustbar"><div class="wrap trustbar-inner"><span>MADE FOR THE MESSY MIDDLE</span><span>IDS <i>→</i> IFC <i>→</i> REViT</span><span>YOUR MODEL STAYS LOCAL</span><span>POWERED BY IFCTESTER</span></div></div>
+    <section class="section wrap intro-grid" id="how">
+      <div><p class="kicker"><span>01</span> / THE WORKFLOW</p><h2>From “failed” to<br><em>“I see it.”</em></h2></div>
+      <div class="intro-body"><p>When requirements and model data don’t line up, the hard part is knowing where to look. Facetline puts the rule and the exported IFC value side by side.</p><a class="text-link" href="#features">Explore the details <span aria-hidden="true">↗</span></a></div>
+      <div class="steps">
+        <article class="step"><span class="step-number">01</span><div class="step-icon" aria-hidden="true">↗</div><h3>Bring your files</h3><p>Export an IFC from Revit, then choose it alongside your IDS file.</p></article>
+        <article class="step"><span class="step-number">02</span><div class="step-icon" aria-hidden="true">⌕</div><h3>Understand the result</h3><p>Inspect the expected rule, validator reason and IFC value where available.</p></article>
+        <article class="step"><span class="step-number">03</span><div class="step-icon" aria-hidden="true">↺</div><h3>Recheck &amp; compare</h3><p>Make changes yourself, export again and compare before-and-after reports.</p></article>
+      </div>
+    </section>
+    <section class="feature-section" id="features"><div class="wrap feature-grid">
+      <div class="feature-copy"><p class="kicker"><span>02</span> / BUILT FOR INVESTIGATION</p><h2>The context<br>behind the <em>check.</em></h2><p>A useful starting point for the conversations between your requirements, your IFC export and your model.</p><a class="text-link" href="#beta">What the beta can’t do yet <span aria-hidden="true">↗</span></a></div>
+      <div class="feature-list">
+        <article><span>01</span><div><h3>A clearer failure</h3><p>See the specification, expected rule, validator reason and IFC attribute or property path.</p></div><b aria-hidden="true">↗</b></article>
+        <article><span>02</span><div><h3>A way back to the model</h3><p>The experimental Revit command attempts to select a uniquely matching element by export GUID. Verify the selected ID before editing.</p></div><b aria-hidden="true">↗</b></article>
+        <article><span>03</span><div><h3>A record of the recheck</h3><p>Save JSON and HTML reports; compare compatible exports to see which failures are no longer reported or are new.</p></div><b aria-hidden="true">↗</b></article>
+        <article><span>04</span><div><h3>Local by design</h3><p>Checking runs on your computer. Reports can include local paths and model information; review them before sharing.</p></div><b aria-hidden="true">↗</b></article>
+      </div>
+    </div></section>
+    <section class="section wrap beta-section" id="beta">
+      <div><p class="kicker"><span>03</span> / A NOTE ON THE BETA</p><h2>Useful now.<br><em>Still in progress.</em></h2></div>
+      <div class="beta-card"><div class="beta-badge">PLEASE READ BEFORE TESTING</div><h3>Experimental means experimental.</h3><p>The checker has been tested with IFC/IDS examples, but the add-in has <strong>not been tested inside Revit</strong>. Use a disposable project and verify element IDs before making changes.</p><ul><li>Requires Windows, Revit 2025 and a separately installed Python environment.</li><li>Uses a manually exported IFC snapshot, not live model data.</li><li>No automatic fixes, verified Revit parameter mapping or certification.</li><li>A disappearing failure doesn’t prove a fix; export scope may have changed.</li></ul><a href="https://github.com/jjurcys/ids-explainer/releases/tag/v0.1.0-beta" class="text-link">View the release &amp; setup guide <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="pricing-section" id="pricing"><div class="wrap pricing-grid">
+      <div><p class="kicker"><span>04</span> / SIMPLE PRICING</p><h2>Start with<br><em>curiosity.</em></h2><p>The beta is free while we learn what makes this useful in real projects. No payment details required.</p></div>
+      <div class="pricing-card"><span class="pricing-label">FOR EARLY EXPLORERS</span><h3>Free beta</h3><div class="price">€0 <small>/ today</small></div><p>For testing the IFC diagnostic workflow on a disposable model.</p><ul><li>Local IDS / IFC checking</li><li>HTML and JSON reports</li><li>Before-and-after comparison</li><li>Experimental Revit 2025 command</li></ul><a class="button button-primary button-full" href="https://github.com/jjurcys/ids-explainer/releases/download/v0.1.0-beta/IDS-Explainer-0.1.0-beta.zip">Download the free beta <span aria-hidden="true">↗</span></a><p class="price-note">A Pro edition at €49/user/year is being considered, not sold. Features and pricing may change.</p><div id="support" hidden><h4>Support development</h4><p>Optional one-time contribution. This does not purchase a licence or unlock features.</p><a id="checkout" class="text-link" rel="noreferrer">Continue to Stripe ↗</a></div></div>
+    </div></section>
+    <section class="section wrap faq-grid" id="faq"><div><p class="kicker"><span>05</span> / GOOD TO KNOW</p><h2>Questions,<br><em>answered.</em></h2></div><div class="faqs">
+      <details><summary>What do I need to run Facetline?</summary><p>The Revit command targets Windows and Revit 2025. Install Python and dependencies separately, export an IFC, and follow the setup and smoke test in the download. The checker can also run without Revit.</p></details>
+      <details><summary>Does it change my Revit model?</summary><p>No. The beta makes no automatic edits. You choose whether and how to fix anything in the source model, then export again.</p></details>
+      <details><summary>Does it find the Revit parameter that created an IFC value?</summary><p>No. It shows an IFC path when available, but cannot verify which Revit parameter or exporter mapping produced the value. Review the export settings and model yourself.</p></details>
+      <details><summary>Where do my files go?</summary><p>Checks run locally and the application doesn’t upload your model. HTML and JSON reports are saved where you choose. This website links to GitHub for downloads and public feedback; GitHub has its own privacy practices.</p></details>
+      <details><summary>Is this a certified IDS checker?</summary><p>No. It uses IfcTester to evaluate the IFC against IDS, but Facetline itself is not certified. Check the report for untested specifications and verify results in your workflow.</p></details>
+      <details><summary>How can I give feedback?</summary><p><a href="https://github.com/jjurcys/ids-explainer/issues/new?title=Beta%20feedback&amp;body=Revit%20version%3A%0AIFC%20schema%3A%0AExpected%3A%0AObserved%3A">Open a public GitHub issue</a> with your Revit version and what happened. Please don’t include client files, private information or report contents without permission.</p></details>
+    </div></section>
+    <section class="cta-section"><div class="wrap cta-inner"><div><p class="kicker">THE NEXT CHECK STARTS HERE</p><h2>Give the failure<br><em>some context.</em></h2><p>Try the free beta and help shape what comes next.</p></div><div><a class="button button-primary" href="https://github.com/jjurcys/ids-explainer/releases/download/v0.1.0-beta/IDS-Explainer-0.1.0-beta.zip">Download free beta <span aria-hidden="true">↗</span></a><p class="cta-small">Windows · Revit 2025 integration unverified</p></div></div></section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">◈</span> facetline<span class="brand-dot">.</span></a><p>Clarity for the details that matter.<br><small>Facetline is an independent project. Revit is a trademark of Autodesk, Inc.</small></p><div><a href="https://github.com/jjurcys/ids-explainer/releases">Releases ↗</a><a href="https://github.com/jjurcys/ids-explainer/issues">Feedback ↗</a><a href="#beta">Beta notes ↑</a></div></footer>
+</body>
 </html>
