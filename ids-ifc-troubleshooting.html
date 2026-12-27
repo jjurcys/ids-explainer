@@ -39,7 +39,7 @@
 
     <h2>3. Trace the export back to the source</h2>
     <p>For a Revit export, check the source element and its parameters, IFC export settings, property-set configuration, model scope and IFC schema. A property path in IFC does not by itself prove which Revit parameter produced it. Linked, split or generated objects may not map uniquely back to one source element.</p>
-    <p>Use a disposable project when testing an unverified integration. Confirm the selected Revit element before editing and make any changes yourself.</p>
+    <p>Confirm the selected Revit element before editing and make any changes yourself.</p>
 
     <h2>4. Re-export, recheck and compare carefully</h2>
     <p>After a manual change, export another IFC using the same scope and settings. Run the same IDS check and compare the results. A failure that disappears is not proof of a fix: an element may have been excluded, removed or no longer matched the rule. Confirm that the intended object and requirement were still evaluated.</p>
