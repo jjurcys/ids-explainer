@@ -31,3 +31,13 @@ python3 -m http.server 8765
 Open `http://localhost:8765/`. Links to the release and feedback open GitHub.
 The Revit integration remains unverified inside Revit. Run `node test-checkout.cjs`
 to verify checkout link validation.
+
+## Search visibility
+
+The canonical URL, social metadata, structured data, `robots.txt` and
+`sitemap.xml` use `https://facetline.onrender.com/`. If the public domain
+changes, update all of them together. Submit the sitemap in Google Search
+Console after verifying ownership, and monitor indexing and search queries
+there. A sitemap or structured data does not guarantee indexing or rankings.
+Keep search descriptions consistent with the software's documented
+capabilities and limitations.

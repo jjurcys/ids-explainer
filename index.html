@@ -4,8 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122b2a">
-  <meta name="description" content="Facetline helps you understand IDS failures in an exported IFC model. Explore the free IFC checker and Revit 2025 integration.">
-  <title>Facetline — See what your IFC is telling you</title>
+  <meta name="description" content="Check IFC exports against IDS requirements and investigate failures with Facetline. Free local reports for BIM workflows, including Revit exports.">
+  <link rel="canonical" href="https://facetline.onrender.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Facetline">
+  <meta property="og:title" content="IDS and IFC Checker for Revit Exports | Facetline">
+  <meta property="og:description" content="Check IFC exports against IDS requirements and investigate failures with free local reports.">
+  <meta property="og:url" content="https://facetline.onrender.com/">
+  <meta name="twitter:card" content="summary">
+  <title>IDS and IFC Checker for Revit Exports | Facetline</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Facetline",
+    "url": "https://facetline.onrender.com/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Windows",
+    "isAccessibleForFree": true,
+    "description": "A local IFC and IDS failure investigation tool with an unverified Revit 2025 integration."
+  }
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="checkout.js" defer></script>
@@ -24,8 +43,8 @@
     <section class="hero wrap" id="top">
       <div class="hero-copy">
         <div class="eyebrow"><span class="status-dot"></span> A LITTLE MORE CLARITY FOR BIM</div>
-        <h1>Less guessing.<br><em>More understanding.</em></h1>
-        <p class="hero-intro">IDS tells you something failed. Facetline helps you see <strong>why</strong>—so you can find the right place to start.</p>
+        <h1>Understand IDS failures<br><em>in IFC exports.</em></h1>
+        <p class="hero-intro">Check an Industry Foundation Classes (IFC) model against Information Delivery Specification (IDS) requirements. Facetline helps you investigate failures in exported BIM data, including Revit exports.</p>
         <div class="actions">
           <a class="button button-primary" href="https://github.com/jjurcys/ids-explainer/releases/download/v0.1.0-beta/IDS-Explainer-0.1.0-beta.zip">Download free <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="#how">See how it works <span aria-hidden="true">↓</span></a>
@@ -60,7 +79,7 @@
     </section>
     <div class="trustbar"><div class="wrap trustbar-inner"><span>MADE FOR THE MESSY MIDDLE</span><span>IDS <i>→</i> IFC <i>→</i> REViT</span><span>YOUR MODEL STAYS LOCAL</span><span>POWERED BY IFCTESTER</span></div></div>
     <section class="section wrap intro-grid" id="how">
-      <div><p class="kicker"><span>01</span> / THE WORKFLOW</p><h2>From “failed” to<br><em>“I see it.”</em></h2></div>
+      <div><p class="kicker"><span>01</span> / THE WORKFLOW</p><h2>From IDS failure<br><em>to investigation.</em></h2></div>
       <div class="intro-body"><p>When requirements and model data don’t line up, the hard part is knowing where to look. Facetline puts the rule and the exported IFC value side by side.</p><a class="text-link" href="#features">Explore the details <span aria-hidden="true">↗</span></a></div>
       <div class="steps">
         <article class="step"><span class="step-number">01</span><div class="step-icon" aria-hidden="true">↗</div><h3>Bring your files</h3><p>Export an IFC from Revit, then choose it alongside your IDS file.</p></article>
@@ -86,6 +105,9 @@
       <div class="pricing-card"><span class="pricing-label">FOR IFC DIAGNOSTICS</span><h3>Free download</h3><div class="price">€0 <small>/ today</small></div><p>For exploring the IFC diagnostic workflow on a disposable model.</p><ul><li>Local IDS / IFC checking</li><li>HTML and JSON reports</li><li>Before-and-after comparison</li><li>Revit 2025 command (not tested in Revit)</li></ul><a class="button button-primary button-full" href="https://github.com/jjurcys/ids-explainer/releases/download/v0.1.0-beta/IDS-Explainer-0.1.0-beta.zip">Download free <span aria-hidden="true">↗</span></a><p class="price-note">A Pro edition at €49/user/year is being considered, not sold. Features and pricing may change.</p><div id="support" hidden><h4>Support development</h4><p>Optional one-time contribution. Choose your amount on Stripe (€1 minimum; €5 suggested). This does not purchase a licence or unlock features.</p><a id="checkout" class="text-link" rel="noreferrer">Continue to Stripe ↗</a></div></div>
     </div></section>
     <section class="section wrap faq-grid" id="faq"><div><p class="kicker"><span>05</span> / GOOD TO KNOW</p><h2>Questions,<br><em>answered.</em></h2></div><div class="faqs">
+      <details><summary>What is an IDS check for an IFC model?</summary><p>An Information Delivery Specification (IDS) describes information requirements for BIM data. An IDS checker evaluates an Industry Foundation Classes (IFC) model against those requirements and reports which checks passed, failed or could not be tested.</p></details>
+      <details><summary>How do I investigate an IDS failure from Revit?</summary><p>Export an IFC from your Revit model and check it against the IDS. Inspect the reported requirement, validator reason and IFC value or path where available. Review the source model and exporter settings yourself, then export and check again. Facetline cannot verify the Revit parameter mapping or make automatic fixes.</p></details>
+      <details><summary>Why can IDS check results differ?</summary><p>IFC export settings, model scope, property mappings and checker implementation can affect results. Confirm you are comparing the same IDS and IFC files and investigate any unsupported or untested checks before drawing conclusions.</p></details>
       <details><summary>What do I need to run Facetline?</summary><p>The Revit command targets Windows and Revit 2025. Install Python and dependencies separately, export an IFC, and follow the setup and smoke test in the download. The checker can also run without Revit.</p></details>
       <details><summary>Does it change my Revit model?</summary><p>No. Facetline makes no automatic edits. You choose whether and how to fix anything in the source model, then export again.</p></details>
       <details><summary>Does it find the Revit parameter that created an IFC value?</summary><p>No. It shows an IFC path when available, but cannot verify which Revit parameter or exporter mapping produced the value. Review the export settings and model yourself.</p></details>
