@@ -6,15 +6,17 @@ package retains its original name and includes its setup instructions.
 The site is static. The GitHub repository root is the Render publish directory.
 After a push to `main`, Render deploys the latest version automatically.
 
-## Optional Stripe contribution
+## Stripe contribution
 
-The beta is free and does not have a paid licence. To offer a voluntary
-**one-time contribution**, create a Stripe Payment Link for that purpose. Set
-`paymentLink` in `checkout.js` to its public `https://buy.stripe.com/...` URL,
+The download is free and does not have a paid licence. The contribution link
+in `checkout.js` points to a live, optional **one-time** contribution checkout
+where customers choose their amount (€1 minimum, €5 suggested). To change it,
+replace `paymentLink` with the new public `https://buy.stripe.com/...` URL,
 commit and push. Never put an API secret or restricted key in website files.
-The contribution section is hidden if the link is empty or not an exact Stripe
-Payment Link URL. After deploying, open the link and verify the Stripe checkout
-shows the correct amount and merchant before announcing it.
+The contribution section is hidden if the link is empty, a test link, or not
+an exact Stripe Payment Link URL. After deploying, open the link and verify
+the Stripe checkout shows the correct amount and merchant. For sandbox tests,
+use the test link directly; never publish it as the live checkout.
 
 This is not a subscription or a product checkout and does not provide
 licensing, tax handling decisions or automatic delivery. Do not use this link
@@ -27,4 +29,5 @@ python3 -m http.server 8765
 ```
 
 Open `http://localhost:8765/`. Links to the release and feedback open GitHub.
-The beta's Revit integration remains unverified inside Revit.
+The Revit integration remains unverified inside Revit. Run `node test-checkout.cjs`
+to verify checkout link validation.
