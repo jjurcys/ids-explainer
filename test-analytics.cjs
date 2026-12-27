@@ -36,7 +36,7 @@ function openPage(storage, pathname = "/") {
   return { window, handlers, panel, error, scripts, cookies, reloads: () => reloads };
 }
 
-for (const file of ["index.html", "ids-ifc-troubleshooting.html"]) {
+for (const file of ["index.html", "ids-ifc-troubleshooting.html", "why-ids-validators-disagree.html"]) {
   const html = fs.readFileSync(`${__dirname}/${file}`, "utf8");
   for (const marker of ["analytics.js", 'id="analytics-consent"', "data-analytics-settings", "data-analytics-accept", "data-analytics-reject"]) {
     assert.ok(html.includes(marker), `${file} lacks ${marker}`);

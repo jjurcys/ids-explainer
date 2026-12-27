@@ -7,6 +7,7 @@ and compare compatible exports.
 - [Explore Facetline](https://facetline.onrender.com/)
 - [Download the free IDS Explainer package](https://github.com/jjurcys/ids-explainer/releases/tag/v0.1.0-beta)
 - [Read the IDS/IFC troubleshooting guide](https://facetline.onrender.com/ids-ifc-troubleshooting.html)
+- [Compare differing IDS validator results](https://facetline.onrender.com/why-ids-validators-disagree.html)
 - [Share feedback](https://github.com/jjurcys/ids-explainer/issues)
 
 The downloadable package retains its original name and includes setup
@@ -52,7 +53,7 @@ Open Google Analytics, select **Facetline**, then use Realtime and Reports to
 monitor visitors and traffic sources. Reports omit people who decline consent
 or block analytics and may take time to populate.
 
-Both pages ask before loading Google's tag. Visitors can change their choice
+All pages ask before loading Google's tag. Visitors can change their choice
 using **Analytics choices** in the footer; the choice is stored in local
 storage. On withdrawal, Facetline disables the tag, removes its analytics
 cookies and reloads the page. Enhanced measurement and advertising signals
@@ -61,7 +62,7 @@ reduced to origins; campaign query parameters are therefore not recorded.
 Google receives usage information, device information and IP addresses when
 analytics is allowed. Do not send model or report data as analytics events.
 
-Run `node test-analytics.cjs` and test both pages in a browser: verify no
+Run `node test-analytics.cjs` and test each page in a browser: verify no
 Google requests before consent or after rejection, allow analytics, navigate
 between pages, then use the footer to reject and verify tracking stops.
 

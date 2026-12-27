@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b2a">
+  <meta name="description" content="A practical checklist for investigating why two IDS validators report different results for the same IFC model.">
+  <link rel="canonical" href="https://facetline.onrender.com/why-ids-validators-disagree.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Facetline">
+  <meta property="og:title" content="Why Do IDS Validators Disagree?">
+  <meta property="og:description" content="Compare the inputs, applicability, requirements and supported features before interpreting different IDS results.">
+  <meta property="og:url" content="https://facetline.onrender.com/why-ids-validators-disagree.html">
+  <meta name="twitter:card" content="summary">
+  <title>Why Do IDS Validators Disagree? | Facetline</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="analytics.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="Facetline home"><span class="brand-icon" aria-hidden="true">◈</span> facetline<span class="brand-dot">.</span></a>
+    <a class="button button-small button-outline" href="/#pricing">Explore Facetline <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main" class="guide wrap">
+    <p class="kicker">FACETLINE GUIDE / IDS VALIDATION</p>
+    <h1>Why do IDS validators disagree?</h1>
+    <p class="guide-lead">Different results are a reason to investigate, not proof that one tool is correct. Start by making the inputs and the reported outcomes comparable.</p>
+    <p>Information Delivery Specification (IDS) describes requirements for information in an IFC model. Validators interpret those requirements against the model and report results. Differences in files, settings, supported features or reporting can make two checks look inconsistent.</p>
+
+    <h2>1. Confirm the exact files</h2>
+    <p>Give both tools the same IDS and IFC files, not separately exported copies with similar names. Compare file hashes if there is any doubt. Record the IFC schema, tool names, versions and relevant settings. A re-export can change object scope or properties even when the source model appears unchanged.</p>
+
+    <h2>2. Compare applicability before failures</h2>
+    <p>For each specification, compare how many IFC objects were considered applicable. If the counts differ, investigate entity types, filters, schema support and the exported objects before comparing individual requirements. A specification-level failure can reflect missing applicable objects, not a wrong property on one element.</p>
+
+    <h2>3. Inspect the same requirement and object</h2>
+    <p>Match the specification, requirement and IFC GlobalId. Then compare the expected value, actual IFC data and each tool's reason. A missing property, an unexpected value and an unevaluated requirement are different outcomes. A tool may summarize failures differently, so matching totals alone are not enough.</p>
+    <p>Where the requirement concerns a property, inspect the property-set name, property name and exported value. For Revit exports, also review the source element and export settings. An IFC property path does not establish which Revit parameter produced it.</p>
+
+    <h2>4. Check support and status</h2>
+    <p>Read each tool's documentation and report for unsupported or untested specifications. Compare how it represents optional requirements, applicability and specification-level results. Do not treat an untested result as a pass. Check the <a href="https://www.buildingsmart.org/standards/bsi-standards/information-delivery-specification-ids/">buildingSMART IDS overview</a> and the documentation for each validator when interpreting a rule.</p>
+
+    <h2>5. Create a minimal, shareable example</h2>
+    <p>If the discrepancy remains, reproduce it with a small, non-confidential IFC and IDS. Record the tool versions, settings, specification, object identifier and each result. Send the example to the relevant maintainers only when you have permission to share it. Avoid uploading client models or unredacted reports to public issues.</p>
+
+    <aside class="guide-callout">
+      <h2>Keep the investigation local</h2>
+      <p>Facetline uses IfcTester to check an IFC against IDS and produces local HTML and JSON reports. The reports can help you keep the requirements, validator reasons and IFC values together during an investigation.</p>
+      <a class="button button-primary" href="/#pricing">Explore the free download <span aria-hidden="true">↗</span></a>
+    </aside>
+    <p>For the next steps after a failure, read the <a href="ids-ifc-troubleshooting.html">IDS and IFC troubleshooting guide</a>. See also the <a href="https://docs.ifcopenshell.org/ifctester.html">IfcTester documentation</a> for its supported workflow and report formats.</p>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">◈ facetline<span class="brand-dot">.</span></a><p>Clarity for the details that matter.<br><small>Facetline is independent; Revit is a trademark of Autodesk, Inc.</small></p><div><a href="/">Home ↗</a><a href="ids-ifc-troubleshooting.html">IDS guide ↗</a><button type="button" class="analytics-settings" data-analytics-settings>Analytics choices</button></div></footer>
+  <section class="analytics-consent" id="analytics-consent" aria-label="Analytics choices" hidden>
+    <h2>Analytics choices</h2>
+    <p>With your permission, Google Analytics uses cookies to count visits and understand traffic sources. Google receives usage and device information, including your IP address. Page query strings are excluded. Your choice is saved on this browser and can be changed using the footer link. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>
+    <p class="analytics-error" role="status" hidden></p>
+    <div class="analytics-actions"><button type="button" data-analytics-accept>Allow analytics</button><button type="button" data-analytics-reject>Reject analytics</button></div>
+  </section>
+</body>
+</html>
