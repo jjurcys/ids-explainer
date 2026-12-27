@@ -45,6 +45,26 @@ Open `http://localhost:8765/`. Links to the release and feedback open GitHub.
 The Revit integration remains unverified inside Revit. Run `node test-checkout.cjs`
 to verify checkout link validation.
 
+## Traffic analytics
+
+The Facetline Google Analytics 4 property uses web stream `G-N7Z1E1MT4D`.
+Open Google Analytics, select **Facetline**, then use Realtime and Reports to
+monitor visitors and traffic sources. Reports omit people who decline consent
+or block analytics and may take time to populate.
+
+Both pages ask before loading Google's tag. Visitors can change their choice
+using **Analytics choices** in the footer; the choice is stored in local
+storage. On withdrawal, Facetline disables the tag, removes its analytics
+cookies and reloads the page. Enhanced measurement and advertising signals
+are disabled. Page URLs omit query strings and fragments, and referrers are
+reduced to origins; campaign query parameters are therefore not recorded.
+Google receives usage information, device information and IP addresses when
+analytics is allowed. Do not send model or report data as analytics events.
+
+Run `node test-analytics.cjs` and test both pages in a browser: verify no
+Google requests before consent or after rejection, allow analytics, navigate
+between pages, then use the footer to reject and verify tracking stops.
+
 ## Search visibility
 
 The canonical URL, social metadata, structured data, `robots.txt` and

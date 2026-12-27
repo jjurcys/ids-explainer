@@ -16,6 +16,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="guide.css">
+  <script src="analytics.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -54,6 +55,12 @@
     </aside>
     <p>Have an example or a question? <a href="https://github.com/jjurcys/ids-explainer/issues">Share feedback on GitHub</a>. Do not post client models or private report data without permission.</p>
   </main>
-  <footer class="wrap footer"><a class="brand" href="/">◈ facetline<span class="brand-dot">.</span></a><p>Clarity for the details that matter.<br><small>Facetline is independent; Revit is a trademark of Autodesk, Inc.</small></p><div><a href="/">Home ↗</a><a href="/#beta">Usage notes ↗</a></div></footer>
+  <footer class="wrap footer"><a class="brand" href="/">◈ facetline<span class="brand-dot">.</span></a><p>Clarity for the details that matter.<br><small>Facetline is independent; Revit is a trademark of Autodesk, Inc.</small></p><div><a href="/">Home ↗</a><a href="/#beta">Usage notes ↗</a><button type="button" class="analytics-settings" data-analytics-settings>Analytics choices</button></div></footer>
+  <section class="analytics-consent" id="analytics-consent" aria-label="Analytics choices" hidden>
+    <h2>Analytics choices</h2>
+    <p>With your permission, Google Analytics uses cookies to count visits and understand traffic sources. Google receives usage and device information, including your IP address. Page query strings are excluded. Your choice is saved on this browser and can be changed using the footer link. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>
+    <p class="analytics-error" role="status" hidden></p>
+    <div class="analytics-actions"><button type="button" data-analytics-accept>Allow analytics</button><button type="button" data-analytics-reject>Reject analytics</button></div>
+  </section>
 </body>
 </html>

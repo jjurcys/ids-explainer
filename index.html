@@ -29,6 +29,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="checkout.js" defer></script>
+  <script src="analytics.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -118,6 +119,12 @@
     </div></section>
     <section class="cta-section"><div class="wrap cta-inner"><div><p class="kicker">THE NEXT CHECK STARTS HERE</p><h2>Give the failure<br><em>some context.</em></h2><p>Download Facetline and put your IFC failures in context.</p></div><div><a class="button button-primary" href="https://github.com/jjurcys/ids-explainer/releases/download/v0.1.0-beta/IDS-Explainer-0.1.0-beta.zip">Download free <span aria-hidden="true">↗</span></a><p class="cta-small">Windows · Revit 2025 integration unverified</p></div></div></section>
   </main>
-  <footer class="wrap footer"><a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">◈</span> facetline<span class="brand-dot">.</span></a><p>Clarity for the details that matter.<br><small>Facetline is an independent project. Revit is a trademark of Autodesk, Inc.</small></p><div><a href="ids-ifc-troubleshooting.html">IDS guide ↗</a><a href="https://github.com/jjurcys/ids-explainer/releases">Releases ↗</a><a href="https://github.com/jjurcys/ids-explainer/issues">Feedback ↗</a><a href="#beta">Usage notes ↑</a></div></footer>
+  <footer class="wrap footer"><a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">◈</span> facetline<span class="brand-dot">.</span></a><p>Clarity for the details that matter.<br><small>Facetline is an independent project. Revit is a trademark of Autodesk, Inc.</small></p><div><a href="ids-ifc-troubleshooting.html">IDS guide ↗</a><a href="https://github.com/jjurcys/ids-explainer/releases">Releases ↗</a><a href="https://github.com/jjurcys/ids-explainer/issues">Feedback ↗</a><a href="#beta">Usage notes ↑</a><button type="button" class="analytics-settings" data-analytics-settings>Analytics choices</button></div></footer>
+  <section class="analytics-consent" id="analytics-consent" aria-label="Analytics choices" hidden>
+    <h2>Analytics choices</h2>
+    <p>With your permission, Google Analytics uses cookies to count visits and understand traffic sources. Google receives usage and device information, including your IP address. Page query strings are excluded. Your choice is saved on this browser and can be changed using the footer link. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>
+    <p class="analytics-error" role="status" hidden></p>
+    <div class="analytics-actions"><button type="button" data-analytics-accept>Allow analytics</button><button type="button" data-analytics-reject>Reject analytics</button></div>
+  </section>
 </body>
 </html>
