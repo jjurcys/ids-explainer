@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IDS Explainer | IFC diagnostics for Revit 2025</title>
+<style>
+body{margin:0 auto;max-width:960px;padding:5vw;background:#10262b;color:#f2f6ef;font:18px/1.55 system-ui}
+header,small,a{color:#8ee8c6}header{font:bold 15px monospace;letter-spacing:.1em}
+h1{font-size:clamp(40px,7vw,82px);line-height:1.04;letter-spacing:-.05em;max-width:16ch}
+p{max-width:65ch}article{background:#19383d;border-left:4px solid #8ee8c6;padding:1em 2em;margin:2em 0}
+strong{color:#ffbd90}a[download]{display:inline-block;background:#8ee8c6;color:#10262b;padding:.8em 1em;font-weight:bold;border-radius:5px}
+</style>
+<header>IDS EXPLAINER / FREE BETA 0.1.0</header>
+<h1>Why did this wall fail?</h1>
+<p>Check an IFC export against your IDS locally. See what the rule expected, what the export contained and which IFC property to investigate.</p>
+<article><small>EXAMPLE / IFCWALL</small>
+<h2>Fire rating mismatch</h2>
+Pset_WallCommon.FireRating<br>Expected: EI60 &nbsp; <strong>Exported: EI30</strong>
+<p>Check the source value and export mapping before editing. Re-export and compare the two reports.</p></article>
+<p>Includes a Python checker powered by IfcTester, HTML and JSON reports, and an experimental Revit 2025 command for Windows. Requires Python and a manually exported IFC.</p>
+<p><strong>Not tested inside Revit.</strong> Try on a disposable model. No automatic edits, verified Revit parameter mapping or certification. Reports can include local paths and model data.</p>
+<a download href="IDS-Explainer-0.1.0-beta.zip">Download free beta ↓</a>
+<p>Start with the Revit selection smoke test in the included README. Compare the selected wall ID with the original. <a href="https://github.com/jjurcys/ids-explainer/issues/new?title=Beta%20feedback&amp;body=Revit%20build%3A%0AIFC%20schema%3A%0AExpected%3A%0AObserved%3A">Report a result</a> without sharing project files or private details.</p>
+</html>
