@@ -1,7 +1,20 @@
 # Facetline website
 
-Facetline is the website for the free IDS Explainer beta. The downloadable
-package retains its original name and includes its setup instructions.
+[Facetline](https://facetline.onrender.com/) helps investigate IDS failures in
+exported IFC models. It uses IfcTester to produce local HTML and JSON reports
+and compare compatible exports.
+
+- [Explore Facetline](https://facetline.onrender.com/)
+- [Download the free IDS Explainer package](https://github.com/jjurcys/ids-explainer/releases/tag/v0.1.0-beta)
+- [Read the IDS/IFC troubleshooting guide](https://facetline.onrender.com/ids-ifc-troubleshooting.html)
+- [Share feedback](https://github.com/jjurcys/ids-explainer/issues)
+
+The downloadable package retains its original name and includes setup
+instructions. The Revit 2025 integration has **not been tested inside Revit**.
+There are no automatic fixes or verified Revit parameter mappings, and the
+checker is not certified. Use a disposable project and verify element IDs.
+
+## Website maintenance
 
 The site is static. The GitHub repository root is the Render publish directory.
 After a push to `main`, Render deploys the latest version automatically.

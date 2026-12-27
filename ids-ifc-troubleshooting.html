@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b2a">
+  <meta name="description" content="Investigate IDS failures in IFC exports: compare requirements, inspect values and mappings, then re-export and recheck without mistaking missing data for a fix.">
+  <link rel="canonical" href="https://facetline.onrender.com/ids-ifc-troubleshooting.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Facetline">
+  <meta property="og:title" content="How to investigate IDS failures in IFC exports">
+  <meta property="og:description" content="A practical checklist for investigating IDS requirements, IFC values and Revit export mappings.">
+  <meta property="og:url" content="https://facetline.onrender.com/ids-ifc-troubleshooting.html">
+  <meta name="twitter:card" content="summary">
+  <title>How to Investigate IDS Failures in IFC Exports | Facetline</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="Facetline home"><span class="brand-icon" aria-hidden="true">◈</span> facetline<span class="brand-dot">.</span></a>
+    <a class="button button-small button-outline" href="/#pricing">Explore Facetline <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main" class="guide wrap">
+    <p class="kicker">FACETLINE GUIDE / IFC + IDS</p>
+    <h1>How to investigate IDS failures in IFC exports</h1>
+    <p class="guide-lead">An IDS failure tells you that the exported IFC did not meet a requirement. Finding the cause means checking the rule, the exported data and the source model separately.</p>
+    <p>Information Delivery Specification (IDS) is a buildingSMART standard for machine-readable information requirements. Those requirements can be checked against an Industry Foundation Classes (IFC) model. Start with the <a href="https://www.buildingsmart.org/standards/bsi-standards/information-delivery-specification-ids/">buildingSMART IDS overview</a> if you need the standard’s background.</p>
+
+    <h2>1. Read the requirement and its applicability</h2>
+    <p>Identify the specification, which IFC objects it applies to, and the requirement that failed. Check whether the rule expects an entity, attribute, property, material or classification, and whether it requires a particular value. A failure at specification level may mean there were no applicable objects, rather than a bad value on a particular element.</p>
+
+    <h2>2. Inspect what is actually in the IFC</h2>
+    <p>Find the reported object and its IFC GlobalId, then compare the rule with the exported value and property path where available. For example, an IDS might require <code>Pset_WallCommon / FireRating</code> to be <code>EI60</code>, while the export contains <code>EI30</code>. This is an illustrative example, not a result from your model.</p>
+    <p>A missing property, a different value and an untested check call for different investigations. Keep the validator’s reason and any IDS instructions alongside the result; do not assume every tool can display the actual value for every kind of rule.</p>
+
+    <h2>3. Trace the export back to the source</h2>
+    <p>For a Revit export, check the source element and its parameters, IFC export settings, property-set configuration, model scope and IFC schema. A property path in IFC does not by itself prove which Revit parameter produced it. Linked, split or generated objects may not map uniquely back to one source element.</p>
+    <p>Use a disposable project when testing an unverified integration. Confirm the selected Revit element before editing and make any changes yourself.</p>
+
+    <h2>4. Re-export, recheck and compare carefully</h2>
+    <p>After a manual change, export another IFC using the same scope and settings. Run the same IDS check and compare the results. A failure that disappears is not proof of a fix: an element may have been excluded, removed or no longer matched the rule. Confirm that the intended object and requirement were still evaluated.</p>
+
+    <h2>Why might validators disagree?</h2>
+    <p>First confirm the tools checked the same IDS and IFC files. Differences in IFC export settings, object scope, supported features and checker implementation can affect the outcome. Investigate any unsupported or untested specifications before treating a report as a pass. <a href="https://docs.ifcopenshell.org/ifctester.html">IfcTester’s documentation</a> describes its IFC/IDS checking and report formats.</p>
+
+    <aside class="guide-callout">
+      <h2>Try Facetline for local reports</h2>
+      <p>Facetline uses IfcTester to check an IFC against IDS and produces HTML and JSON reports, including comparisons of compatible exports. The checker can run without Revit.</p>
+      <p>Its Revit 2025 command has not been tested inside Revit. Facetline does not provide automatic fixes, verified Revit parameter mappings or IDS certification.</p>
+      <a class="button button-primary" href="/#pricing">Explore the free download <span aria-hidden="true">↗</span></a>
+    </aside>
+    <p>Have an example or a question? <a href="https://github.com/jjurcys/ids-explainer/issues">Share feedback on GitHub</a>. Do not post client models or private report data without permission.</p>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">◈ facetline<span class="brand-dot">.</span></a><p>Clarity for the details that matter.<br><small>Facetline is independent; Revit is a trademark of Autodesk, Inc.</small></p><div><a href="/">Home ↗</a><a href="/#beta">Usage notes ↗</a></div></footer>
+</body>
+</html>
